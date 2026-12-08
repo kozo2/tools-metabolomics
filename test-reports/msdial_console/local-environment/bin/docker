@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+operation=$1
+shift
+case "$operation" in
+    inspect) exec /usr/local/bin/container image inspect "$@" ;;
+    pull) exec /usr/local/bin/container image pull --platform linux/amd64 "$@" ;;
+    run) exec /usr/local/bin/container run --progress none --platform linux/amd64 "$@" ;;
+    *) exec /usr/local/bin/container "$operation" "$@" ;;
+esac

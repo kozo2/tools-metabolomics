@@ -1,0 +1,473 @@
+{
+    "exit_code": null,
+    "summary": {
+        "num_errors": 0,
+        "num_failures": 0,
+        "num_skips": 0,
+        "num_tests": 3
+    },
+    "tests": [
+        {
+            "data": {
+                "end_datetime": null,
+                "execution_problem": null,
+                "inputs": {
+                    "runs": {
+                        "id": "0a57fcff889c9378",
+                        "src": "hda"
+                    }
+                },
+                "invocation_details": null,
+                "job": {
+                    "command_line": "mkdir input results && ln -s '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/8/5/c/dataset_85c09cbd-9fa6-4a91-96aa-b2f2c9859761.dat' 'input/0001_peak.mzML' && /opt/msdial/MSDIALCUI template lcms --output defaults.txt --ionmode 'Positive' && awk -v slots=\"${GALAXY_SLOTS:-1}\" -f '/private/tmp/msdial-container-review.1mfTsnYz/candidate/tools/msdial_console/prepare_method.awk' defaults.txt defaults.txt > method.txt && if [ \"${GALAXY_SLOTS:-1}\" -eq 1 ]; then export DOTNET_PROCESSOR_COUNT=2; fi && /opt/msdial/MSDIALCUI lcms --input input --method method.txt --output results && mv results/AlignResult-*.mzTab '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/outputs/dataset_c15f6274-a239-4173-afd3-10cc34c87b89.dat' && mv results/AlignResult-*_Height.txt '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/outputs/dataset_abbd3731-25f0-4fe7-8cbe-a0a73f4d96ad.dat'",
+                    "command_version": "5.5.261208\ncommit b0305d327c9b77816496c8bcc2bfdb7f259f6b97",
+                    "copied_from_job_id": null,
+                    "create_time": "2026-12-08T13:00:54.824469",
+                    "dependencies": [],
+                    "exit_code": 0,
+                    "external_id": "59095",
+                    "galaxy_version": "26.0",
+                    "handler": null,
+                    "history_id": "0a57fcff889c9378",
+                    "id": "43e78645d80e88ec",
+                    "inputs": {
+                        "runs": {
+                            "id": "0a57fcff889c9378",
+                            "src": "hda",
+                            "uuid": "85c09cbd-9fa6-4a91-96aa-b2f2c9859761"
+                        },
+                        "runs1": {
+                            "id": "0a57fcff889c9378",
+                            "src": "hda",
+                            "uuid": "85c09cbd-9fa6-4a91-96aa-b2f2c9859761"
+                        }
+                    },
+                    "job_messages": [],
+                    "job_metrics": [
+                        {
+                            "name": "container_id",
+                            "plugin": "core",
+                            "raw_value": "ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1",
+                            "title": "Container ID",
+                            "value": "ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1"
+                        },
+                        {
+                            "name": "container_type",
+                            "plugin": "core",
+                            "raw_value": "docker",
+                            "title": "Container Type",
+                            "value": "docker"
+                        },
+                        {
+                            "name": "galaxy_slots",
+                            "plugin": "core",
+                            "raw_value": "1.0000000",
+                            "title": "Cores Allocated",
+                            "value": "1"
+                        },
+                        {
+                            "name": "start_epoch",
+                            "plugin": "core",
+                            "raw_value": "1796734856.0000000",
+                            "title": "Job Start Time",
+                            "value": "2026-12-08 14:00:56"
+                        },
+                        {
+                            "name": "end_epoch",
+                            "plugin": "core",
+                            "raw_value": "1796734862.0000000",
+                            "title": "Job End Time",
+                            "value": "2026-12-08 14:01:02"
+                        },
+                        {
+                            "name": "runtime_seconds",
+                            "plugin": "core",
+                            "raw_value": "6.0000000",
+                            "title": "Job Runtime (Wall Clock)",
+                            "value": "6 seconds"
+                        }
+                    ],
+                    "job_runner_name": null,
+                    "job_stderr": "",
+                    "job_stdout": "",
+                    "model_class": "Job",
+                    "output_collections": {
+                        "peaks": {
+                            "id": "0a57fcff889c9378",
+                            "src": "hdca"
+                        }
+                    },
+                    "outputs": {
+                        "__new_primary_file_peaks|0001_peak__": {
+                            "id": "903162ea48a82957",
+                            "src": "hda",
+                            "uuid": "931b115d-ab86-40fb-a009-ef5fb43dd145"
+                        },
+                        "aligned": {
+                            "id": "43e78645d80e88ec",
+                            "src": "hda",
+                            "uuid": "c15f6274-a239-4173-afd3-10cc34c87b89"
+                        },
+                        "heights": {
+                            "id": "3174330fa27abfaf",
+                            "src": "hda",
+                            "uuid": "abbd3731-25f0-4fe7-8cbe-a0a73f4d96ad"
+                        }
+                    },
+                    "params": {
+                        "__input_ext": "\"input\"",
+                        "chromInfo": "\"/private/tmp/msdial-container-review.1mfTsnYz/galaxy/tool-data/shared/ucsc/chrom/?.len\"",
+                        "dbkey": "\"?\"",
+                        "library": null,
+                        "settings": "{\"__current_case__\": 0, \"polarity\": \"Positive\", \"source\": \"defaults\"}"
+                    },
+                    "state": "ok",
+                    "stderr": "",
+                    "stdout": "Method file template written to /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/defaults.txt\nMethod file 'method.txt': left blank, so the default applies: Exclude mass list\nLoading analysis files..\nStart processing..\nPeak picking started\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nDeconvolution started\nAnnotation started\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nAlignment started.\nAlignment progress: 85%\nAlignment progress: 90%\nAlignment progress: 100%\nAlignment finished.\nAlignment peak ID matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/results/AlignResult-2026128130.mdpeakid.tsv\nHeight matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/results/AlignResult-2026128130_Height.txt\nLC-MS quality-assurance matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/results/AlignResult-2026128130.qa.tsv\n",
+                    "tool_id": "msdial_console",
+                    "tool_stderr": "",
+                    "tool_stdout": "Method file template written to /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/defaults.txt\nMethod file 'method.txt': left blank, so the default applies: Exclude mass list\nLoading analysis files..\nStart processing..\nPeak picking started\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nDeconvolution started\nAnnotation started\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nAlignment started.\nAlignment progress: 85%\nAlignment progress: 90%\nAlignment progress: 100%\nAlignment finished.\nAlignment peak ID matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/results/AlignResult-2026128130.mdpeakid.tsv\nHeight matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/results/AlignResult-2026128130_Height.txt\nLC-MS quality-assurance matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/2/working/results/AlignResult-2026128130.qa.tsv\n",
+                    "update_time": "2026-12-08T13:01:02.902242",
+                    "user_email": "planemo@galaxyproject.org",
+                    "user_id": "0a57fcff889c9378"
+                },
+                "output_problems": null,
+                "problem_log": null,
+                "start_datetime": null,
+                "status": "success",
+                "test_index": 0,
+                "time_seconds": 14.488562822341919,
+                "tool_id": "msdial_console",
+                "tool_version": "5.5.261105+galaxy0"
+            },
+            "doc": null,
+            "has_data": true,
+            "id": "msdial_console-0",
+            "test_type": null
+        },
+        {
+            "data": {
+                "end_datetime": null,
+                "execution_problem": null,
+                "inputs": {
+                    "library": {
+                        "id": "538f5712a491879c",
+                        "src": "hda"
+                    },
+                    "runs": [
+                        {
+                            "id": "9c7866d20869fded",
+                            "src": "hda"
+                        },
+                        {
+                            "id": "9c7866d20869fded",
+                            "src": "hda"
+                        }
+                    ],
+                    "settings|method": {
+                        "id": "5d63856d7b609314",
+                        "src": "hda"
+                    },
+                    "settings|source": "file"
+                },
+                "invocation_details": null,
+                "job": {
+                    "command_line": "mkdir input results && ln -s '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/8/a/0/dataset_8a0e4b53-0c79-498c-a74d-c66807b0a2fa.dat' 'input/0001_peak.mzML' && ln -s '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/8/a/0/dataset_8a0e4b53-0c79-498c-a74d-c66807b0a2fa.dat' 'input/0002_peak.mzML' && ln -s '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/2/a/2/dataset_2a28edb6-5f92-4027-bf2a-c43f815aaa05.dat' library.msp && /opt/msdial/MSDIALCUI template lcms --output defaults.txt && awk -v slots=\"${GALAXY_SLOTS:-1}\" -v library=1 -f '/private/tmp/msdial-container-review.1mfTsnYz/candidate/tools/msdial_console/prepare_method.awk' defaults.txt '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/0/8/0/dataset_08022451-0367-4752-a42f-245fe0ff94db.dat' > method.txt && if [ \"${GALAXY_SLOTS:-1}\" -eq 1 ]; then export DOTNET_PROCESSOR_COUNT=2; fi && /opt/msdial/MSDIALCUI lcms --input input --method method.txt --output results && mv results/AlignResult-*.mzTab '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/outputs/dataset_7a32c49c-5496-4938-bb0a-25204b98fb5b.dat' && mv results/AlignResult-*_Height.txt '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/outputs/dataset_d46076ff-b922-4a9d-b7fa-e7c9317b7a30.dat'",
+                    "command_version": "5.5.261208\ncommit b0305d327c9b77816496c8bcc2bfdb7f259f6b97",
+                    "copied_from_job_id": null,
+                    "create_time": "2026-12-08T13:01:06.742283",
+                    "dependencies": [],
+                    "exit_code": 0,
+                    "external_id": "59139",
+                    "galaxy_version": "26.0",
+                    "handler": null,
+                    "history_id": "43e78645d80e88ec",
+                    "id": "5d63856d7b609314",
+                    "inputs": {
+                        "library": {
+                            "id": "538f5712a491879c",
+                            "src": "hda",
+                            "uuid": "2a28edb6-5f92-4027-bf2a-c43f815aaa05"
+                        },
+                        "runs": {
+                            "id": "9c7866d20869fded",
+                            "src": "hda",
+                            "uuid": "8a0e4b53-0c79-498c-a74d-c66807b0a2fa"
+                        },
+                        "runs1": {
+                            "id": "9c7866d20869fded",
+                            "src": "hda",
+                            "uuid": "8a0e4b53-0c79-498c-a74d-c66807b0a2fa"
+                        },
+                        "runs2": {
+                            "id": "9c7866d20869fded",
+                            "src": "hda",
+                            "uuid": "8a0e4b53-0c79-498c-a74d-c66807b0a2fa"
+                        },
+                        "settings|method": {
+                            "id": "5d63856d7b609314",
+                            "src": "hda",
+                            "uuid": "08022451-0367-4752-a42f-245fe0ff94db"
+                        }
+                    },
+                    "job_messages": [],
+                    "job_metrics": [
+                        {
+                            "name": "container_id",
+                            "plugin": "core",
+                            "raw_value": "ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1",
+                            "title": "Container ID",
+                            "value": "ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1"
+                        },
+                        {
+                            "name": "container_type",
+                            "plugin": "core",
+                            "raw_value": "docker",
+                            "title": "Container Type",
+                            "value": "docker"
+                        },
+                        {
+                            "name": "galaxy_slots",
+                            "plugin": "core",
+                            "raw_value": "1.0000000",
+                            "title": "Cores Allocated",
+                            "value": "1"
+                        },
+                        {
+                            "name": "start_epoch",
+                            "plugin": "core",
+                            "raw_value": "1796734867.0000000",
+                            "title": "Job Start Time",
+                            "value": "2026-12-08 14:01:07"
+                        },
+                        {
+                            "name": "end_epoch",
+                            "plugin": "core",
+                            "raw_value": "1796734872.0000000",
+                            "title": "Job End Time",
+                            "value": "2026-12-08 14:01:12"
+                        },
+                        {
+                            "name": "runtime_seconds",
+                            "plugin": "core",
+                            "raw_value": "5.0000000",
+                            "title": "Job Runtime (Wall Clock)",
+                            "value": "5 seconds"
+                        }
+                    ],
+                    "job_runner_name": null,
+                    "job_stderr": "",
+                    "job_stdout": "",
+                    "model_class": "Job",
+                    "output_collections": {
+                        "peaks": {
+                            "id": "43e78645d80e88ec",
+                            "src": "hdca"
+                        }
+                    },
+                    "outputs": {
+                        "__new_primary_file_peaks|0001_peak__": {
+                            "id": "532f51f0c1c860c7",
+                            "src": "hda",
+                            "uuid": "247f5aae-08ac-4f33-821d-b9555ee7b16b"
+                        },
+                        "__new_primary_file_peaks|0002_peak__": {
+                            "id": "d009093c985e1fb5",
+                            "src": "hda",
+                            "uuid": "62911c77-36f5-48f6-ae56-5b91d364df72"
+                        },
+                        "aligned": {
+                            "id": "183e84e13f058f48",
+                            "src": "hda",
+                            "uuid": "7a32c49c-5496-4938-bb0a-25204b98fb5b"
+                        },
+                        "heights": {
+                            "id": "8d2bc0dd8a2071b8",
+                            "src": "hda",
+                            "uuid": "d46076ff-b922-4a9d-b7fa-e7c9317b7a30"
+                        }
+                    },
+                    "params": {
+                        "__input_ext": "\"input\"",
+                        "chromInfo": "\"/private/tmp/msdial-container-review.1mfTsnYz/galaxy/tool-data/shared/ucsc/chrom/?.len\"",
+                        "dbkey": "\"?\"",
+                        "settings": "{\"__current_case__\": 1, \"method\": {\"values\": [{\"id\": 6, \"src\": \"hda\"}]}, \"source\": \"file\"}"
+                    },
+                    "state": "ok",
+                    "stderr": "",
+                    "stdout": "Method file template written to /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/defaults.txt\nLoading analysis files..\nStart processing..\nReading data...\nPeak picking started\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nDeconvolution started\nAnnotation started\nReading data...\nPeak picking started\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nDeconvolution started\nAnnotation started\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nAlignment started.\nAlignment progress: 20%\nAlignment progress: 40%\nAlignment progress: 60%\nAlignment progress: 80%\nAlignment progress: 100%\nAlignment finished.\nAlignment peak ID matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/results/AlignResult-2026128131.mdpeakid.tsv\nHeight matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/results/AlignResult-2026128131_Height.txt\nLC-MS quality-assurance matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/results/AlignResult-2026128131.qa.tsv\n",
+                    "tool_id": "msdial_console",
+                    "tool_stderr": "",
+                    "tool_stdout": "Method file template written to /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/defaults.txt\nLoading analysis files..\nStart processing..\nReading data...\nPeak picking started\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nDeconvolution started\nAnnotation started\nReading data...\nPeak picking started\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nDeconvolution started\nAnnotation started\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nReading data...\n1 / 26\n2 / 26\n3 / 26\n4 / 26\n5 / 26\n6 / 26\n7 / 26\n8 / 26\n9 / 26\n10 / 26\n11 / 26\n12 / 26\n13 / 26\n14 / 26\n15 / 26\n16 / 26\n17 / 26\n18 / 26\n19 / 26\n20 / 26\n21 / 26\n22 / 26\n23 / 26\n24 / 26\n25 / 26\n26 / 26\nAlignment started.\nAlignment progress: 20%\nAlignment progress: 40%\nAlignment progress: 60%\nAlignment progress: 80%\nAlignment progress: 100%\nAlignment finished.\nAlignment peak ID matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/results/AlignResult-2026128131.mdpeakid.tsv\nHeight matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/results/AlignResult-2026128131_Height.txt\nLC-MS quality-assurance matrix: /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/6/working/results/AlignResult-2026128131.qa.tsv\n",
+                    "update_time": "2026-12-08T13:01:13.042400",
+                    "user_email": "planemo@galaxyproject.org",
+                    "user_id": "0a57fcff889c9378"
+                },
+                "output_problems": null,
+                "problem_log": null,
+                "start_datetime": null,
+                "status": "success",
+                "test_index": 1,
+                "time_seconds": 9.959887981414795,
+                "tool_id": "msdial_console",
+                "tool_version": "5.5.261105+galaxy0"
+            },
+            "doc": null,
+            "has_data": true,
+            "id": "msdial_console-1",
+            "test_type": null
+        },
+        {
+            "data": {
+                "end_datetime": null,
+                "execution_problem": null,
+                "inputs": {
+                    "runs": {
+                        "id": "5682c3d3400c2d90",
+                        "src": "hda"
+                    },
+                    "settings|method": {
+                        "id": "8564e428d4ab5a15",
+                        "src": "hda"
+                    },
+                    "settings|source": "file"
+                },
+                "invocation_details": null,
+                "job": {
+                    "command_line": "mkdir input results && ln -s '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/3/3/e/dataset_33ee7671-185b-4b72-a3b9-5410922b163c.dat' 'input/0001_peak.mzML' && /opt/msdial/MSDIALCUI template lcms --output defaults.txt && awk -v slots=\"${GALAXY_SLOTS:-1}\" -f '/private/tmp/msdial-container-review.1mfTsnYz/candidate/tools/msdial_console/prepare_method.awk' defaults.txt '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/files/7/6/6/dataset_7661903b-93ec-46d5-81d4-731900c1d809.dat' > method.txt && if [ \"${GALAXY_SLOTS:-1}\" -eq 1 ]; then export DOTNET_PROCESSOR_COUNT=2; fi && /opt/msdial/MSDIALCUI lcms --input input --method method.txt --output results && mv results/AlignResult-*.mzTab '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/9/outputs/dataset_cda52221-9524-4a3d-ac3d-68a7793ce0be.dat' && mv results/AlignResult-*_Height.txt '/private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/9/outputs/dataset_1b03487a-38aa-4cb2-88ed-845535f42afd.dat'",
+                    "command_version": "5.5.261208\ncommit b0305d327c9b77816496c8bcc2bfdb7f259f6b97",
+                    "copied_from_job_id": null,
+                    "create_time": "2026-12-08T13:01:16.988109",
+                    "dependencies": [],
+                    "exit_code": 1,
+                    "external_id": "59180",
+                    "galaxy_version": "26.0",
+                    "handler": null,
+                    "history_id": "3174330fa27abfaf",
+                    "id": "8d2bc0dd8a2071b8",
+                    "inputs": {
+                        "runs": {
+                            "id": "5682c3d3400c2d90",
+                            "src": "hda",
+                            "uuid": "33ee7671-185b-4b72-a3b9-5410922b163c"
+                        },
+                        "runs1": {
+                            "id": "5682c3d3400c2d90",
+                            "src": "hda",
+                            "uuid": "33ee7671-185b-4b72-a3b9-5410922b163c"
+                        },
+                        "settings|method": {
+                            "id": "8564e428d4ab5a15",
+                            "src": "hda",
+                            "uuid": "7661903b-93ec-46d5-81d4-731900c1d809"
+                        }
+                    },
+                    "job_messages": [
+                        {
+                            "code_desc": "",
+                            "desc": "Fatal error: Exit code 1 ()",
+                            "error_level": 3.0,
+                            "exit_code": 1,
+                            "type": "exit_code"
+                        }
+                    ],
+                    "job_metrics": [
+                        {
+                            "name": "container_id",
+                            "plugin": "core",
+                            "raw_value": "ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1",
+                            "title": "Container ID",
+                            "value": "ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1"
+                        },
+                        {
+                            "name": "container_type",
+                            "plugin": "core",
+                            "raw_value": "docker",
+                            "title": "Container Type",
+                            "value": "docker"
+                        },
+                        {
+                            "name": "galaxy_slots",
+                            "plugin": "core",
+                            "raw_value": "1.0000000",
+                            "title": "Cores Allocated",
+                            "value": "1"
+                        },
+                        {
+                            "name": "start_epoch",
+                            "plugin": "core",
+                            "raw_value": "1796734878.0000000",
+                            "title": "Job Start Time",
+                            "value": "2026-12-08 14:01:18"
+                        },
+                        {
+                            "name": "end_epoch",
+                            "plugin": "core",
+                            "raw_value": "1796734882.0000000",
+                            "title": "Job End Time",
+                            "value": "2026-12-08 14:01:22"
+                        },
+                        {
+                            "name": "runtime_seconds",
+                            "plugin": "core",
+                            "raw_value": "4.0000000",
+                            "title": "Job Runtime (Wall Clock)",
+                            "value": "4 seconds"
+                        }
+                    ],
+                    "job_runner_name": null,
+                    "job_stderr": "",
+                    "job_stdout": "",
+                    "model_class": "Job",
+                    "output_collections": {
+                        "peaks": {
+                            "id": "3174330fa27abfaf",
+                            "src": "hdca"
+                        }
+                    },
+                    "outputs": {
+                        "aligned": {
+                            "id": "8509ce43498df5a1",
+                            "src": "hda",
+                            "uuid": "cda52221-9524-4a3d-ac3d-68a7793ce0be"
+                        },
+                        "heights": {
+                            "id": "6c12be34baf933ca",
+                            "src": "hda",
+                            "uuid": "1b03487a-38aa-4cb2-88ed-845535f42afd"
+                        }
+                    },
+                    "params": {
+                        "__input_ext": "\"input\"",
+                        "chromInfo": "\"/private/tmp/msdial-container-review.1mfTsnYz/galaxy/tool-data/shared/ucsc/chrom/?.len\"",
+                        "dbkey": "\"?\"",
+                        "library": null,
+                        "settings": "{\"__current_case__\": 1, \"method\": {\"values\": [{\"id\": 13, \"src\": \"hda\"}]}, \"source\": \"file\"}"
+                    },
+                    "state": "error",
+                    "stderr": "MS-DIAL method, line 1: unexpected path in MSP file path. Select reference files from Galaxy history.\n",
+                    "stdout": "Method file template written to /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/9/working/defaults.txt\n",
+                    "tool_id": "msdial_console",
+                    "tool_stderr": "MS-DIAL method, line 1: unexpected path in MSP file path. Select reference files from Galaxy history.\n",
+                    "tool_stdout": "Method file template written to /private/tmp/msdial-container-review.1mfTsnYz/jobs/tmpz8shtw3j/job_working_directory/000/9/working/defaults.txt\n",
+                    "update_time": "2026-12-08T13:01:22.882586",
+                    "user_email": "planemo@galaxyproject.org",
+                    "user_id": "0a57fcff889c9378"
+                },
+                "output_problems": null,
+                "problem_log": null,
+                "start_datetime": null,
+                "status": "success",
+                "test_index": 2,
+                "time_seconds": 9.91776990890503,
+                "tool_id": "msdial_console",
+                "tool_version": "5.5.261105+galaxy0"
+            },
+            "doc": null,
+            "has_data": true,
+            "id": "msdial_console-2",
+            "test_type": null
+        }
+    ],
+    "version": "0.1"
+}

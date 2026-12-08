@@ -1,0 +1,57 @@
+diff --git a/.github/planemo-docker b/.github/planemo-docker
+deleted file mode 100755
+index b627de8..0000000
+--- a/.github/planemo-docker
++++ /dev/null
+@@ -1,14 +0,0 @@
+-#!/bin/sh
+-# Galaxy passes a shell script as the container command. The MS-DIAL image
+-# normally sends that argument straight to its console executable.
+-if [ "$1" = run ]; then
+-    for argument do
+-        case "$argument" in
+-            ghcr.io/systemsomicslab/msdial-console:*)
+-                shift
+-                exec docker run --entrypoint=/usr/bin/env "$@"
+-                ;;
+-        esac
+-    done
+-fi
+-exec docker "$@"
+diff --git a/.github/workflows/ci.yaml b/.github/workflows/ci.yaml
+index 70543cb..a224644 100644
+--- a/.github/workflows/ci.yaml
++++ b/.github/workflows/ci.yaml
+@@ -154,7 +154,6 @@ jobs:
+       id: test
+       with:
+         mode: test
+-        additional-planemo-options: --docker_cmd ${{ github.workspace }}/.github/planemo-docker
+         repository-list: ${{ needs.setup.outputs.repository-list }}
+         galaxy-fork: ${{ needs.setup.outputs.fork }}
+         galaxy-branch: ${{ needs.setup.outputs.branch }}
+diff --git a/.github/workflows/pr.yaml b/.github/workflows/pr.yaml
+index 2f6ce99..81909d0 100644
+--- a/.github/workflows/pr.yaml
++++ b/.github/workflows/pr.yaml
+@@ -329,7 +329,6 @@ jobs:
+       id: test
+       with:
+         mode: test
+-        additional-planemo-options: --docker_cmd ${{ github.workspace }}/.github/planemo-docker
+         repository-list: ${{ needs.setup.outputs.repository-list }}
+         galaxy-fork: ${{ env.GALAXY_FORK }}
+         galaxy-branch: ${{ env.GALAXY_BRANCH }}
+diff --git a/tools/msdial_console/msdial_console.xml b/tools/msdial_console/msdial_console.xml
+index 941f7a0..53d9202 100644
+--- a/tools/msdial_console/msdial_console.xml
++++ b/tools/msdial_console/msdial_console.xml
+@@ -8,7 +8,7 @@
+         <xref type="bio.tools">ms_dial</xref>
+     </xrefs>
+     <requirements>
+-        <container type="docker">ghcr.io/systemsomicslab/msdial-console:@TOOL_VERSION@</container>
++        <container type="docker">ghcr.io/systemsomicslab/msdial-console:@TOOL_VERSION@-galaxy.1</container>
+     </requirements>
+     <required_files>
+         <include path="prepare_method.awk"/>
